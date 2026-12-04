@@ -255,6 +255,8 @@ type PassthroughResponse struct {
 
 The safety scan API maps to `POST /v1/image/scan` and is used for risk detection on images or videos. Provide either `URI` or `ImgBase64`; videos must use `URI`.
 
+`FaceType` optionally forwards the upstream face detection mode (`ignore`, `monitor`, or `upgrade`). When unset, `face_type` is omitted from the request.
+
 ```go
 resp, err := client.Modal.ScanImage(ctx, sa.ImageScanRequest{
     URI: "https://example.com/image.jpg",

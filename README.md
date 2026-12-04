@@ -404,6 +404,7 @@ resp, err := client.Modal.ScanImage(ctx, sa.ImageScanRequest{
 | `CallbackContext` | `map[string]any` | No | Caller passthrough fields. The server does not parse or modify them and returns them unchanged in the callback. Maximum 16KB |
 | `RiskTypes` | `[]ImageScanRiskType` | No | Risk categories to detect. If omitted, all risk types are detected |
 | `DetectedAge` | `bool` or `0/1` | No | Whether to perform age detection. Defaults to `false` |
+| `FaceType` | `string` | No | Upstream face detection mode: `ignore`, `monitor`, or `upgrade`. Omitted from the request when unset |
 | `Canary` | `string` | No | Canary parameter. Defaults to `B` |
 | `Scene` | `string` | No | Scene identifier used for label-level config lookup and metrics |
 | `Duration` | `float64` | No | Video duration in seconds. Recommended for video scans |

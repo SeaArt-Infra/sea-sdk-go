@@ -459,6 +459,9 @@ func TestModalScanImage_PostsImageScanRequest(t *testing.T) {
 		if body["detected_age"] != true {
 			t.Fatalf("unexpected detected_age: %v", body["detected_age"])
 		}
+		if body["face_type"] != "monitor" {
+			t.Fatalf("unexpected face_type: %v", body["face_type"])
+		}
 		if body["is_video"] != false {
 			t.Fatalf("unexpected is_video: %v", body["is_video"])
 		}
@@ -500,6 +503,7 @@ func TestModalScanImage_PostsImageScanRequest(t *testing.T) {
 			sa.ImageScanRiskTypeViolent,
 		},
 		DetectedAge:     true,
+		FaceType:        "monitor",
 		IsVideo:         false,
 		CallbackURL:     "https://example.com/callback",
 		CallbackContext: map[string]any{"trace_id": "trace-scan"},
@@ -538,6 +542,9 @@ func TestModalScanImage_AcceptsImgBase64(t *testing.T) {
 		}
 		if body["img_base64"] != "abc123" {
 			t.Fatalf("unexpected img_base64: %v", body["img_base64"])
+		}
+		if _, ok := body["face_type"]; ok {
+			t.Fatalf("unexpected face_type: %v", body["face_type"])
 		}
 
 		writeJSON(w, 200, map[string]any{"ok": true})

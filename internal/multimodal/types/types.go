@@ -236,6 +236,8 @@ type ImageScanRequest struct {
 	RiskTypes []ImageScanRiskType `json:"risk_types,omitempty"`
 	// DetectedAge enables age-group detection. bool is preferred; legacy 0/1 values are also accepted.
 	DetectedAge any `json:"detected_age,omitempty"`
+	// FaceType selects the upstream face detection mode (ignore, monitor, or upgrade). Omitted when unset.
+	FaceType string `json:"face_type,omitempty"`
 	// Canary is the canary routing parameter. The gateway defaults to B.
 	Canary string `json:"canary,omitempty"`
 	// Scene identifies the detection scene for label-level config lookup and metrics.
